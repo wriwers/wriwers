@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WRIWERS</title>
+<meta name="description" content="I find the reason you couldn't name. Work with stalls — in your work and in yourself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#E9E3D6;
+    --ink:#131210;
+    --red:#EA3A16;
+    --grey:#8B8578;
+    --disp:'Syne',sans-serif;
+    --body:'Archivo',system-ui,sans-serif;
+    --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+
+  /* ---- top bar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:stretch;
+    background:var(--bone);
+    border-bottom:3px solid var(--ink);
+  }
+  .topbar .brand{
+    font-family:var(--mono);font-weight:700;font-size:15px;
+    letter-spacing:.18em;padding:16px 20px;text-decoration:none;
+    display:flex;align-items:center;
+  }
+  .topbar .get{
+    font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em;
+    text-decoration:none;background:var(--red);color:var(--bone);
+    padding:16px 22px;display:flex;align-items:center;gap:10px;
+    border-left:3px solid var(--ink);
+    transition:background .15s,color .15s;
+  }
+  .topbar .get:hover{background:var(--ink);color:var(--red)}
+
+  /* ---- panels ---- */
+  .panel{
+    padding:clamp(40px,8vw,110px) clamp(20px,6vw,90px);
+    border-bottom:3px solid var(--ink);
+    position:relative;
+  }
+  .panel--ink{background:var(--ink);color:var(--bone);border-bottom-color:var(--bone)}
+  .panel--red{background:var(--red);color:var(--ink);border-bottom:none}
+
+  .eyebrow{
+    font-family:var(--mono);font-weight:700;font-size:12px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--red);
+    margin-bottom:26px;display:block;
+  }
+  .panel--ink .eyebrow{color:var(--red)}
+  .panel--red .eyebrow{color:var(--ink)}
+
+  /* ---- hero ---- */
+  .hero{min-height:calc(100svh - 55px);display:flex;flex-direction:column;justify-content:center;padding-top:clamp(30px,6vw,60px);padding-bottom:clamp(40px,7vw,90px)}
+  .kin{margin:6px 0 clamp(28px,4vw,44px)}
+  .kin__surface{
+    font-family:var(--mono);font-size:clamp(15px,2.4vw,22px);
+    color:var(--grey);text-decoration:line-through;text-decoration-thickness:2px;
+    margin-bottom:14px;
+  }
+  .kin__cause{
+    font-family:var(--disp);font-weight:800;
+    font-size:clamp(38px,9vw,104px);line-height:.98;letter-spacing:-.02em;
+    color:var(--red);max-width:16ch;
+    margin-left:clamp(0px,-1vw,-4px);
+  }
+  .kin.swap .kin__surface,.kin.swap .kin__cause{animation:cut .28s ease}
+  @keyframes cut{0%{opacity:0;transform:translateX(-16px)}100%{opacity:1;transform:none}}
+
+  .hero__sub{
+    font-size:clamp(16px,2.1vw,21px);max-width:42ch;color:var(--ink);
+    border-left:3px solid var(--ink);padding-left:18px;font-weight:500;
+  }
+
+  /* ---- big headline generic ---- */
+  .huge{
+    font-family:var(--disp);font-weight:800;
+    font-size:clamp(34px,7vw,82px);line-height:1.0;letter-spacing:-.02em;
+    max-width:18ch;
+  }
+  .panel--red .huge{max-width:14ch}
+
+  /* ---- for you if (ink) — asymmetric ---- */
+  .foryou{display:grid;grid-template-columns:1fr;gap:0}
+  .foryou .list{margin-top:6px}
+  .foryou .row{
+    font-size:clamp(19px,2.8vw,32px);font-weight:500;font-family:var(--disp);
+    padding:clamp(18px,2.5vw,26px) 0;border-top:2px solid var(--bone);
+    display:flex;gap:20px;align-items:baseline;
+  }
+  .foryou .row:first-child{border-top:none}
+  .foryou .row .n{font-family:var(--mono);font-size:14px;color:var(--red);flex:0 0 auto;padding-top:6px}
+  .foryou .note{margin-top:34px;font-size:clamp(15px,1.9vw,19px);max-width:46ch;color:var(--bone);opacity:.82}
+
+  /* ---- what happens ---- */
+  .what .huge{color:var(--ink)}
+  .what .huge .hl{color:var(--red)}
+  .what p{margin-top:30px;font-size:clamp(16px,2vw,20px);max-width:44ch;font-weight:500}
+
+  /* ---- how i work — broken grid ---- */
+  .how .grid{
+    margin-top:10px;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0;
+  }
+  .move{
+    border-top:2px solid var(--ink);padding:clamp(22px,2.6vw,34px) 0;
+    padding-right:clamp(18px,3vw,48px);
+  }
+  .move:nth-child(odd){padding-left:0}
+  .move:nth-child(even){padding-left:clamp(18px,3vw,48px);border-left:2px solid var(--ink)}
+  .move .mlabel{
+    font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--red);display:block;margin-bottom:12px;
+  }
+  .move .mtitle{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.05;margin-bottom:12px}
+  .move p{font-size:clamp(14.5px,1.7vw,17px);color:var(--ink);max-width:40ch}
+
+  /* ---- writing (ink) ---- */
+  .writing .art-title{
+    font-family:var(--disp);font-weight:700;
+    font-size:clamp(24px,4vw,50px);line-height:1.04;letter-spacing:-.015em;
+    max-width:20ch;margin-bottom:clamp(28px,4vw,44px);
+  }
+  .art-links{display:flex;flex-wrap:wrap;gap:16px}
+  .art-links a{
+    font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;
+    text-decoration:none;color:var(--bone);border:2px solid var(--bone);
+    padding:14px 22px;transition:background .15s,color .15s;
+  }
+  .art-links a:hover{background:var(--red);border-color:var(--red);color:var(--bone)}
+
+  /* ---- CTA (red) ---- */
+  .cta{min-height:auto}
+  .cta .huge{margin-bottom:clamp(30px,4vw,48px)}
+  .cta .write{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-weight:700;font-size:clamp(15px,2vw,19px);letter-spacing:.06em;
+    text-decoration:none;background:var(--ink);color:var(--bone);
+    padding:22px 34px;transition:transform .12s;
+  }
+  .cta .write:hover{transform:translate(-3px,-3px)}
+  .cta .write:active{transform:none}
+
+  /* ---- contacts grid — big tappable ---- */
+  .contacts{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    border-top:3px solid var(--ink);
+  }
+  .contacts a{
+    display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+    min-height:clamp(120px,16vw,180px);
+    padding:clamp(20px,3vw,34px);
+    text-decoration:none;background:var(--ink);color:var(--bone);
+    border-right:3px solid var(--bone);border-bottom:3px solid var(--bone);
+    transition:background .15s,color .15s;
+  }
+  .contacts a:hover{background:var(--red);color:var(--bone)}
+  .contacts a .c-k{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--red)}
+  .contacts a:hover .c-k{color:var(--bone)}
+  .contacts a .c-v{font-family:var(--disp);font-weight:700;font-size:clamp(20px,3vw,30px);line-height:1}
+  .contacts a.wide{grid-column:1 / -1}
+
+  footer .fin{
+    background:var(--ink);color:var(--grey);
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    padding:20px clamp(20px,6vw,90px);
+  }
+
+  :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+  @media (max-width:720px){
+    .how .grid{grid-template-columns:1fr}
+    .move:nth-child(even){padding-left:0;border-left:none}
+    .contacts{grid-template-columns:1fr}
+    .contacts a{border-right:none}
+    .hero{min-height:calc(100svh - 52px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .kin.swap .kin__surface,.kin.swap .kin__cause{animation:none}
+    .cta .write:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="#top" class="brand">WRIWERS</a>
+  <a href="https://two-doors.onrender.com" class="get" target="_blank" rel="noopener">GET THE GUIDE →</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="panel hero">
+    <span class="eyebrow">The first reason is never the real one</span>
+    <div class="kin" id="kin">
+      <div class="kin__surface" id="surf">“I just don’t have time”</div>
+      <div class="kin__cause" id="cause">I’m afraid it won’t work</div>
+    </div>
+    <p class="hero__sub">People rarely name what’s actually holding them in place. I read the reason underneath — and once it’s named, it moves.</p>
+  </section>
+
+  <!-- FOR YOU IF -->
+  <section class="panel panel--ink foryou">
+    <span class="eyebrow">For you if</span>
+    <div class="list">
+      <div class="row"><span class="n">01</span><span>something has stalled and you can’t name what</span></div>
+      <div class="row"><span class="n">02</span><span>you react harder than a question deserves, and don’t know why</span></div>
+      <div class="row"><span class="n">03</span><span>you’ve tried every right answer and nothing moves</span></div>
+      <div class="row"><span class="n">04</span><span>from outside it’s “just do it” — from inside it’s a wall</span></div>
+    </div>
+    <p class="note">Advice doesn’t help here. The problem isn’t missing information. It’s that the real reason isn’t visible from the inside.</p>
+  </section>
+
+  <!-- WHAT HAPPENS -->
+  <section class="panel what">
+    <span class="eyebrow">What the work does</span>
+    <h2 class="huge">I find the reason <span class="hl">you couldn’t name.</span></h2>
+    <p>Not the surface one — “no time”, “no motivation” — but the one actually holding you in place. Once it’s named, what to do becomes visible. You can’t move what hasn’t been named.</p>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="panel how">
+    <span class="eyebrow">How I work</span>
+    <div class="grid">
+      <div class="move">
+        <span class="mlabel">Reason, not words</span>
+        <div class="mtitle">Read the gap</div>
+        <p>Consciousness hands you a convenient version. Reaction fires earlier — and more honestly — than speech. I read the gap between what you say and how you react, and rebuild the real reason from it.</p>
+      </div>
+      <div class="move">
+        <span class="mlabel">Latent, not manifest</span>
+        <div class="mtitle">Under the surface</div>
+        <p>The first version of the problem is almost never the true one. I work with what sits under it.</p>
+      </div>
+      <div class="move">
+        <span class="mlabel">One point</span>
+        <div class="mtitle">Find the knot</div>
+        <p>Every stall has a single knot; move it and the rest comes loose. I look for that knot instead of taking apart everything at once.</p>
+      </div>
+      <div class="move">
+        <span class="mlabel">Said out loud</span>
+        <div class="mtitle">Name it directly</div>
+        <p>What’s obvious from outside but never spoken inside — I say it. That’s often the moment something shifts.</p>
+      </div>
+      <div class="move">
+        <span class="mlabel">No ready advice</span>
+        <div class="mtitle">You already tried that</div>
+        <p>You’ve given yourself the advice; it didn’t work. I don’t run a protocol. I bring you to see the reason yourself — silence here is a tool, not a pause.</p>
+      </div>
+      <div class="move">
+        <span class="mlabel">Let it ripen</span>
+        <div class="mtitle">The answer lands later</div>
+        <p>Often the answer arrives after the conversation, not during it — once the named reason is released and finishes forming in the background. That’s part of the work, not a side effect.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="panel panel--ink writing">
+    <span class="eyebrow">Published research</span>
+    <div class="art-title">The Affective Channel versus the Linguistic: A Two-Layer Model of Reading People</div>
+    <div class="art-links">
+      <a href="https://doi.org/10.5281/zenodo.21105879" target="_blank" rel="noopener">ZENODO · DOI →</a>
+      <a href="https://osf.io/bx6df/files/v2nwj" target="_blank" rel="noopener">OSF · READ →</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="panel panel--red cta">
+    <span class="eyebrow">Recognized yourself?</span>
+    <h2 class="huge">Then you already know where the wall is.</h2>
+    <a href="https://t.me/wriwers" class="write" target="_blank" rel="noopener">WRITE ON TELEGRAM →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="contacts">
+    <a href="https://t.me/wriwers" target="_blank" rel="noopener">
+      <span class="c-k">DIRECT</span><span class="c-v">Telegram</span>
+    </a>
+    <a href="https://medium.com/@wriwers" target="_blank" rel="noopener">
+      <span class="c-k">READ</span><span class="c-v">Medium</span>
+    </a>
+    <a href="mailto:wriwers@outlook.com">
+      <span class="c-k">EMAIL</span><span class="c-v">wriwers@outlook.com</span>
+    </a>
+    <a href="https://two-doors.onrender.com" target="_blank" rel="noopener" class="wide">
+      <span class="c-k">$17 · PDF</span><span class="c-v">The Guide → TWO DOORS</span>
+    </a>
+  </div>
+  <div class="fin">WRIWERS — READING THE REASON BEHIND THE STALL</div>
+</footer>
+
+<script>
+  (function(){
+    var pairs=[
+      ["“I just don’t have time”","I’m afraid it won’t work"],
+      ["“It’s not ready yet”","it’s ready — I’m scared to show it"],
+      ["“I’m fine as I am”","changing means choosing, and I’ve nothing left for that"],
+      ["“I’ll get to it later”","I’ve already decided not to"]
+    ];
+    var i=0, kin=document.getElementById('kin'),
+        surf=document.getElementById('surf'), cause=document.getElementById('cause');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) return;
+    setInterval(function(){
+      i=(i+1)%pairs.length;
+      kin.classList.remove('swap');
+      void kin.offsetWidth;
+      surf.textContent=pairs[i][0];
+      cause.textContent=pairs[i][1];
+      kin.classList.add('swap');
+    },2800);
+  })();
+</script>
+
+</body>
+</html>
